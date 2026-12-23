@@ -137,7 +137,8 @@ El repo no tiene CI de tests (el único workflow es `.github/workflows/react-doc
     como remitente, Resend solo entrega a la casilla dueña de la cuenta: con otro destinatario hay que verificar un
     dominio en Resend y usarlo como remitente.
   - **Mail visible en el sitio:** está escrito en los tres diccionarios (`app/[lang]/dictionaries/{es,en,ca}.json`, clave
-    `email`, hoy `info@flexoradesign.com`), no sale de una variable: es un cambio de código.
+    `email`), no sale de una variable: es un cambio de código. **2026-12-23:** resuelto, pasó de `info@flexoradesign.com` (dominio
+    sin registrar) a `info@flexoratech.com`, que reenvía con ImprovMX (MX y SPF en el DNS de Vercel).
   - **WhatsApp:** `NEXT_PUBLIC_WHATSAPP_NUMBER` en Vercel (hoy sin definir: se usa `DEFAULT_NUMBER` de `lib/whatsapp.ts`).
     Si se cambia el default en el código, actualizar también `__tests__/components/WhatsAppFab.test.tsx`, que lo repite.
   - Todo cambio de variable en Vercel necesita un redeploy para aplicarse (`vercel redeploy <url> --target production`).
@@ -148,7 +149,7 @@ Esfuerzo: S = menos de una hora, M = una tarea chica con verificación, L = requ
 
 | # | Seguimiento | Impacto | Esfuerzo |
 |---|---|---|---|
-| i | `og-es.png` y `og-en.png` muestran el hero viejo (se generaron el 2026-09-08, `485a04c`); solo `og-ca.png` refleja el actual y pesa 358 KB contra ~110 KB. | Vista previa al compartir en es/en desactualizada. `node scripts/capture-og.mjs` con la app corriendo regenera los tres; revisar el peso. | S |
+| i | `og-es.png` y `og-en.png` muestran el hero viejo (se generaron el 2026-09-08, `485a04c`); solo `og-ca.png` refleja el actual y pesa 358 KB contra ~110 KB. | Vista previa al compartir en es/en desactualizada. `node scripts/capture-og.mjs` con la app corriendo regenera los tres; revisar el peso. **2026-12-23:** resuelto, los tres regenerados y comprimidos con paleta (~135 KB cada uno; el script los escribe en ~380 KB). | S |
 | ii | Traducciones al catalán sin revisión de nativo. Dudas: infinitivo en botones, anglicismos ("landings"), "Fet!" como éxito, y "Fet a l'Argentina?" con signo de pregunta que viene de `main` en los tres idiomas (**2026-11-20, PR #5:** se quitó del footer en los tres idiomas). | Copy. | S, con un revisor nativo |
 | iii | Hero a 568×320: la nota del CTA queda cortada ~15 px. Con zoom 400 % (~320×256) y en portrait diminutos el CTA queda fuera de la escena (`overflow: hidden` sobre un sticky `100dvh`). El e2e cubre seis viewports bajos (`SHORT_VIEWPORTS` en `e2e/home.spec.ts`), no estos. | Pantallas extremas; accesibilidad de reflow. | M |
 | iv | El botón flotante tapa el tercer chip del hero a 360×640 y parte del botón Enviar. | Visual y de uso en celulares chicos. | S |
